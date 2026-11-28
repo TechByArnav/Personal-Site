@@ -212,7 +212,7 @@ export default function Hero() {
             transition={{ duration: 1, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
           >
             <img
-              src="/photo.jpg"
+              src={`${import.meta.env.BASE_URL}photo.jpg`}
               alt="Arnav Shukla"
               onError={(e) => {
                 const target = e.currentTarget;

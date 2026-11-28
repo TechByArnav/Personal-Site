@@ -21,7 +21,7 @@ export default function About() {
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
           >
-            A builder who cares about the details.
+            A 9th-grader building AI tools and analyzing data.
           </motion.h2>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -31,7 +31,7 @@ export default function About() {
             style={{ color: "var(--ink-muted)", maxWidth: "640px", marginTop: "1.25rem" }}
           >
             <span className="byline">
-              By <span>Arnav Shukla</span> · Richmond, Virginia · 9th grade @ MLWGS
+              By <span>Arnav Shukla</span> — Richmond, Virginia — 9th grade at MLWGS
             </span>
             <span style={{ display: "block", color: "var(--ink-muted)", lineHeight: 1.75, fontSize: "1.05rem" }}>
               Hi, I&apos;m Arnav Shukla — a 9th grade student at Maggie L.
@@ -55,7 +55,7 @@ export default function About() {
             <span className="corner bl" />
             <span className="corner br" />
             <img
-              src="/photo.jpg"
+              src={`${import.meta.env.BASE_URL}photo.jpg`}
               alt="Arnav Shukla"
               loading="lazy"
               style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}

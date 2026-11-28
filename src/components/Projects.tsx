@@ -4,31 +4,31 @@ import { ExternalLink } from "lucide-react";
 const projects = [
   {
     title: "Kraton TFA",
-    category: "FinTech · AI Forecasting",
+    category: "FinTech, AI Forecasting",
     description:
       "A research-grade quantitative financial market predictor and backtesting framework. Ensemble time-series forecasting (Monte Carlo, N-BEATS), S&P 500 screener, macro regime detection, FinBERT sentiment, and an AI assistant with tool access. Work in progress.",
     thumb: "01",
-    image: "/kraton-tfa.png",
+    image: `${import.meta.env.BASE_URL}kraton-tfa.png`,
     featured: true,
     link: null,
   },
   {
     title: "Pomodoro",
-    category: "Study Tool · Web App",
+    category: "Study Tool, Web App",
     description:
       "A study tool built for MLWGS freshmen. Focus timer with task tracking and study aids; planned to grow throughout my time at MLWGS.",
     thumb: "02",
-    image: "/pomodoro.png",
+    image: `${import.meta.env.BASE_URL}pomodoro.png`,
     featured: false,
     link: "https://techbyarnav.github.io/Pomodoro/",
   },
   {
     title: "MLWGS Programming Club",
-    category: "Club Site · Web",
+    category: "Club Site, Web",
     description:
       "A website I built for the MLWGS Programming Club — resources, events, and info for student programmers.",
     thumb: "03",
-    image: "/mlwgsprogclub.png",
+    image: `${import.meta.env.BASE_URL}mlwgsprogclub.png`,
     featured: false,
     link: "https://techbyarnav.github.io/MLWGS-Programming-Club/index.html",
   },
@@ -154,7 +154,7 @@ export default function Projects() {
           transition={{ duration: 0.6, delay: 0.4 }}
         >
           <a href="#contact" className="btn btn--ghost">
-            Start a project <span>→</span>
+            Start a project
           </a>
         </motion.div>
       </div>

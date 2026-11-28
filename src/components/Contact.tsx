@@ -57,7 +57,7 @@ export default function Contact() {
               <textarea id="message" rows={5} placeholder="Tell me about your project..." required aria-required="true" />
             </div>
             <button type="submit" className="btn btn--accent" style={{ justifySelf: "start" }}>
-              Send message <span>→</span>
+              Send message
             </button>
           </motion.form>
 

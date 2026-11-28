@@ -4,14 +4,14 @@
    ===================================================================== */
 
 :root {
-  --bg: oklch(8% 0.005 260);
-  --surface: oklch(10% 0.005 260);
-  --surface-2: oklch(13% 0.008 260);
-  --surface-3: oklch(17% 0.008 260);
+  --bg: oklch(8% 0.012 35);
+  --surface: oklch(10% 0.012 35);
+  --surface-2: oklch(13% 0.012 35);
+  --surface-3: oklch(17% 0.012 35);
 
   --ink: oklch(96% 0.008 80);
-  --ink-muted: oklch(68% 0.01 260);
-  --ink-subtle: oklch(48% 0.01 260);
+  --ink-muted: oklch(68% 0.012 35);
+  --ink-subtle: oklch(48% 0.012 35);
 
   --accent: oklch(55% 0.25 25);
   --accent-hover: oklch(62% 0.25 25);
@@ -36,10 +36,10 @@
 html { box-sizing: border-box; scroll-behavior: smooth; }
 
 html.light {
-  --bg: oklch(96% 0.015 80);
-  --surface: oklch(93% 0.015 80);
-  --surface-2: oklch(89% 0.015 80);
-  --surface-3: oklch(85% 0.015 80);
+  --bg: oklch(96% 0.015 60);
+  --surface: oklch(93% 0.015 60);
+  --surface-2: oklch(89% 0.015 60);
+  --surface-3: oklch(85% 0.015 60);
   --ink: oklch(15% 0.01 60);
   --ink-muted: oklch(40% 0.015 60);
   --ink-subtle: oklch(58% 0.01 60);
@@ -478,10 +478,8 @@ p { margin: 0 0 1rem; font-weight: 400; }
   font-family: var(--font-sans);
   font-size: 0.8rem;
   font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  border-radius: 6px;
-  border: 1px solid var(--border-strong);
+  letter-spacing: 0.08em;
+  text-transform: none;
   background: transparent;
   color: var(--ink);
   cursor: pointer;
@@ -897,13 +895,6 @@ p { margin: 0 0 1rem; font-weight: 400; }
 }
 
 /* ---------- editorial card hover ---------- */
-.project-card .project-thumb img {
-  filter: grayscale(20%) contrast(1.05);
-  transition: filter 0.6s ease, transform 0.6s ease;
-}
-.project-card:hover .project-thumb {
-  transform: none;
-}
 .project-card:hover .project-thumb::after {
   opacity: 1;
 }
