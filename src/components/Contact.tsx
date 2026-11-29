@@ -5,7 +5,6 @@ export default function Contact() {
     <section className="section" id="contact" aria-labelledby="contact-title">
       <div className="container">
         <div className="section-head">
-          <span className="kicker mono">Contact</span>
           <motion.h2
             id="contact-title"
             initial={{ opacity: 0, y: 24 }}

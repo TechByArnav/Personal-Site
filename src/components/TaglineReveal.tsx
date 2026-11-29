@@ -16,7 +16,6 @@ export default function TaglineReveal() {
           }}
           style={{ maxWidth: "900px" }}
         >
-          <span className="kicker mono" style={{ marginBottom: "1.5rem", display: "block" }}>Tagline</span>
           <h2 style={{ fontFamily: "var(--font-display)", fontSize: "clamp(2rem, 5vw, 4rem)", lineHeight: 1.15, fontWeight: 600 }}>
             {words.map((w, i) => (
               <motion.span

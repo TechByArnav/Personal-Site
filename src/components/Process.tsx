@@ -11,7 +11,6 @@ export default function Process() {
     <section className="section" id="process" aria-labelledby="process-title">
       <div className="container">
         <div className="section-head">
-          <span className="kicker mono">Process</span>
           <motion.h2
             id="process-title"
             initial={{ opacity: 0, clipPath: "inset(0 100% 0 0)" }}

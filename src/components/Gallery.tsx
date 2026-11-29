@@ -5,7 +5,6 @@ export default function Gallery() {
     <section className="section" id="gallery" aria-labelledby="gallery-title">
       <div className="container">
         <div className="section-head">
-          <span className="kicker">Images</span>
           <h2 id="gallery-title">Image gallery</h2>
           <p
             className="max-w-md mx-auto mt-4"

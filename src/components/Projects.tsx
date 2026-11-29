@@ -42,7 +42,6 @@ export default function Projects() {
     <section className="section" id="work" aria-labelledby="work-title">
       <div className="container">
         <div className="section-head">
-          <span className="kicker mono">Work</span>
           <motion.h2
             id="work-title"
             initial={{ opacity: 0, y: 24 }}

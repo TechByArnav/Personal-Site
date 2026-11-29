@@ -1,11 +1,11 @@
 import { motion } from "framer-motion";
-import { User, Code2, Globe, Sparkles } from "lucide-react";
+import { User, Code2, Globe, Activity } from "lucide-react";
 
 const facts = [
   { icon: User, label: "Role", value: "9th Grade Student @ MLWGS" },
   { icon: Code2, label: "Focus", value: "AI Development, Data Analysis & FinTech" },
   { icon: Globe, label: "Based", value: "Richmond, Virginia" },
-  { icon: Sparkles, label: "Status", value: "Open to projects & collabs" },
+  { icon: Activity, label: "Status", value: "Open to projects & collabs" },
 ];
 
 export default function About() {
@@ -13,7 +13,6 @@ export default function About() {
     <section className="section" id="about" aria-labelledby="about-title">
       <div className="container">
         <div className="section-head">
-          <span className="kicker mono">About</span>
           <motion.h2
             id="about-title"
             initial={{ opacity: 0, y: 24 }}
@@ -109,12 +108,10 @@ export default function About() {
 
         <motion.div
           style={{ marginTop: "3rem" }}
-          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.7, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
         >
-          <div className="kicker" style={{ marginBottom: "1rem" }}>Stack</div>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "0.6rem" }}>
             {["Python", "Machine Learning", "Data Analysis", "FinTech", "JavaScript / TypeScript"].map((s) => (
               <span
