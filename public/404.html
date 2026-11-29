@@ -3,20 +3,58 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>404 — Page not found</title>
-    <meta http-equiv="refresh" content="5; url=/" />
+    <title>404 — Page not found · Arnav Shukla</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" />
     <style>
-      body { background: #0C0C0E; color: #F5F2ED; font-family: Georgia, serif; display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0; text-align: center; }
-      h1 { font-size: 4rem; margin: 0; color: #e50914; }
-      p { color: #9E9EA8; margin-top: 1rem; }
-      a { color: #C9A84C; }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        background: #0C0C0E;
+        color: #F5F2ED;
+        font-family: "Manrope", system-ui, sans-serif;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        min-height: 100dvh;
+        text-align: center;
+        padding: 2rem;
+      }
+      .code {
+        font-family: "Bodoni Moda", Georgia, serif;
+        font-size: clamp(6rem, 20vw, 12rem);
+        font-weight: 600;
+        line-height: 1;
+        color: #e50914;
+        letter-spacing: -0.04em;
+      }
+      h1 { font-size: 1.5rem; font-weight: 600; margin-top: 1rem; }
+      p { color: #9E9EA8; margin-top: 0.75rem; max-width: 420px; line-height: 1.6; }
+      a {
+        display: inline-block;
+        margin-top: 2rem;
+        padding: 0.85rem 1.75rem;
+        border: 1px solid #C9A84C;
+        color: #F5F2ED;
+        text-decoration: none;
+        font-size: 0.8rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        border-radius: 6px;
+        transition: background 0.15s ease, color 0.15s ease;
+      }
+      a:hover { background: #C9A84C; color: #0C0C0E; }
+      .mono { font-family: "IBM Plex Mono", monospace; font-size: 0.7rem; color: #6B6B76; margin-top: 2rem; letter-spacing: 0.05em; }
     </style>
   </head>
   <body>
     <div>
-      <h1>404</h1>
-      <p>Page not found. Redirecting home…</p>
-      <p><a href="/">Go home</a></p>
+      <div class="code">404</div>
+      <h1>Page not found</h1>
+      <p>The page you're looking for doesn't exist or has been moved. Let's get you back on track.</p>
+      <a href="/Personal-Site/">Go home</a>
+      <div class="mono">arnav shukla · portfolio · 2026</div>
     </div>
   </body>
 </html>

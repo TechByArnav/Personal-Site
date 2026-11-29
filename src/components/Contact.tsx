@@ -46,15 +46,15 @@ export default function Contact() {
           >
             <div className="field">
               <label htmlFor="name">Name</label>
-              <input id="name" type="text" placeholder="Your name" required aria-required="true" />
+              <input id="name" type="text" placeholder="Your name…" autoComplete="name" required aria-required="true" style={{ fontSize: "1rem" }} />
             </div>
             <div className="field">
               <label htmlFor="email">Email</label>
-              <input id="email" type="email" placeholder="you@example.com" required aria-required="true" />
+              <input id="email" type="email" placeholder="you@example.com" autoComplete="email" required aria-required="true" style={{ fontSize: "1rem" }} />
             </div>
             <div className="field">
               <label htmlFor="message">Message</label>
-              <textarea id="message" rows={5} placeholder="Tell me about your project..." required aria-required="true" />
+              <textarea id="message" rows={5} placeholder="Tell me about your project…" required aria-required="true" style={{ fontSize: "1rem" }} />
             </div>
             <button type="submit" className="btn btn--accent" style={{ justifySelf: "start" }}>
               Send message

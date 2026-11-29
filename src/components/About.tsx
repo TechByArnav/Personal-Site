@@ -57,6 +57,8 @@ export default function About() {
             <img
               src={`${import.meta.env.BASE_URL}photo.jpg`}
               alt="Arnav Shukla"
+              width={360}
+              height={360}
               loading="lazy"
               style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
               onError={(e) => {
@@ -90,7 +92,7 @@ export default function About() {
               <motion.div
                 key={fact.label}
                 className="fact"
-                initial={{ opacity: 0, x: 20 }}
+                initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, amount: 0.3 }}
                 transition={{ duration: 0.6, delay: i * 0.1, ease: [0.22, 1, 0.36, 1] }}

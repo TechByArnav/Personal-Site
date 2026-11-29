@@ -4,18 +4,18 @@
    ===================================================================== */
 
 :root {
-  --bg: oklch(8% 0.012 35);
-  --surface: oklch(10% 0.012 35);
-  --surface-2: oklch(13% 0.012 35);
-  --surface-3: oklch(17% 0.012 35);
+  --bg: oklch(8% 0.012 50);
+  --surface: oklch(10% 0.012 50);
+  --surface-2: oklch(13% 0.012 50);
+  --surface-3: oklch(17% 0.012 50);
 
   --ink: oklch(96% 0.008 80);
-  --ink-muted: oklch(68% 0.012 35);
-  --ink-subtle: oklch(48% 0.012 35);
+  --ink-muted: oklch(68% 0.012 50);
+  --ink-subtle: oklch(48% 0.012 50);
 
-  --accent: oklch(55% 0.25 25);
-  --accent-hover: oklch(62% 0.25 25);
-  --accent-deep: oklch(32% 0.18 25);
+  --accent: oklch(55% 0.25 15);
+  --accent-hover: oklch(62% 0.25 15);
+  --accent-deep: oklch(32% 0.18 15);
 
   --gold: oklch(72% 0.12 85);
   --gold-hover: oklch(62% 0.12 85);
@@ -36,16 +36,17 @@
 html { box-sizing: border-box; scroll-behavior: smooth; }
 
 html.light {
-  --bg: oklch(96% 0.015 60);
-  --surface: oklch(93% 0.015 60);
-  --surface-2: oklch(89% 0.015 60);
-  --surface-3: oklch(85% 0.015 60);
+  color-scheme: light;
+  --bg: oklch(96% 0.015 70);
+  --surface: oklch(93% 0.015 70);
+  --surface-2: oklch(89% 0.015 70);
+  --surface-3: oklch(85% 0.015 70);
   --ink: oklch(15% 0.01 60);
-  --ink-muted: oklch(40% 0.015 60);
-  --ink-subtle: oklch(58% 0.01 60);
-  --accent: oklch(42% 0.22 25);
-  --accent-hover: oklch(48% 0.22 25);
-  --accent-deep: oklch(32% 0.18 25);
+  --ink-muted: oklch(40% 0.015 70);
+  --ink-subtle: oklch(58% 0.01 70);
+  --accent: oklch(42% 0.22 15);
+  --accent-hover: oklch(48% 0.22 15);
+  --accent-deep: oklch(32% 0.18 15);
   --gold: oklch(50% 0.12 85);
   --gold-hover: oklch(42% 0.12 85);
   --burgundy: oklch(32% 0.12 20);
@@ -235,6 +236,8 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   overflow-x: hidden;
+  touch-action: manipulation;
+  color-scheme: dark;
 }
 
 ::selection { background: var(--accent); color: #fff; }
@@ -285,6 +288,8 @@ h1, h2, h3, h4 {
   margin: 0;
   font-weight: 600;
   line-height: 0.95;
+  text-wrap: balance;
+  scroll-margin-top: 80px;
 }
 
 h1 { font-size: clamp(3.5rem, 11vw + 1rem, 9rem); font-weight: 600; }
@@ -483,7 +488,7 @@ p { margin: 0 0 1rem; font-weight: 400; }
   background: transparent;
   color: var(--ink);
   cursor: pointer;
-  transition: background 0.3s var(--ease-out), color 0.3s var(--ease-out), border-color 0.3s var(--ease-out), transform 0.2s var(--ease-out);
+  transition: background 0.15s var(--ease-out), color 0.15s var(--ease-out), border-color 0.15s var(--ease-out), transform 0.2s var(--ease-out);
   position: relative;
   overflow: hidden;
 }
@@ -661,10 +666,11 @@ p { margin: 0 0 1rem; font-weight: 400; }
 .project-body { padding: 1.5rem; }
 
 .project-cat {
+  font-family: var(--font-mono);
   font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: none;
   color: var(--accent);
   margin-bottom: 0.6rem;
 }
@@ -690,9 +696,9 @@ p { margin: 0 0 1rem; font-weight: 400; }
 
 .project-links a {
   font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: none;
   color: var(--ink-muted);
   transition: color 0.25s var(--ease-out);
 }
@@ -714,10 +720,11 @@ p { margin: 0 0 1rem; font-weight: 400; }
 
 .field label {
   display: block;
+  font-family: var(--font-mono);
   font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: none;
   color: var(--ink-muted);
   margin-bottom: 0.5rem;
 }
@@ -757,10 +764,11 @@ p { margin: 0 0 1rem; font-weight: 400; }
 }
 
 .contact-info-label {
+  font-family: var(--font-mono);
   font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: none;
   color: var(--ink-subtle);
   margin-bottom: 0.4rem;
 }
@@ -889,8 +897,8 @@ p { margin: 0 0 1rem; font-weight: 400; }
   font-size: 0.72rem;
   font-style: normal;
   font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  text-transform: none;
   color: var(--gold);
 }
 

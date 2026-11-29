@@ -214,6 +214,10 @@ export default function Hero() {
             <img
               src={`${import.meta.env.BASE_URL}photo.jpg`}
               alt="Arnav Shukla"
+              width={480}
+              height={600}
+              fetchPriority="high"
+              style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
               onError={(e) => {
                 const target = e.currentTarget;
                 target.style.display = "none";
