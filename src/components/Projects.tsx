@@ -1,161 +1,116 @@
-import { motion } from "framer-motion";
-import { ExternalLink } from "lucide-react";
+const base = import.meta.env.BASE_URL;
 
-const projects = [
-  {
-    title: "Kraton TFA",
-    category: "FinTech, AI Forecasting",
-    description:
-      "A research-grade quantitative financial market predictor and backtesting framework. Ensemble time-series forecasting (Monte Carlo, N-BEATS), S&P 500 screener, macro regime detection, FinBERT sentiment, and an AI assistant with tool access. Work in progress.",
-    thumb: "01",
-    image: `${import.meta.env.BASE_URL}kraton-tfa.png`,
-    featured: true,
-    link: null,
-  },
+type Project = {
+  title: string;
+  kind: string;
+  description: string;
+  image: string;
+  width: number;
+  height: number;
+  alt: string;
+  link?: string;
+  linkLabel?: string;
+};
+
+const featured = {
+  title: "Kraton TFA",
+  kind: "Market forecasting and backtesting, still in progress",
+  description:
+    "A framework for forecasting stock prices and testing those forecasts against history. It combines Monte Carlo simulation and N-BEATS forecasts, an S&P 500 screener, macro regime detection, FinBERT news sentiment, and an AI assistant that can call the other tools.",
+  methods: ["Monte Carlo", "N-BEATS", "FinBERT", "S&P 500 screener", "Regime detection"],
+  image: `${base}kraton-tfa.webp`,
+  width: 1131,
+  height: 791,
+  alt: "Kraton TFA forecast for MU: a year of price history, then a 30-day median forecast with 15th and 85th percentile bands.",
+};
+
+const others: Project[] = [
   {
     title: "Pomodoro",
-    category: "Study Tool, Web App",
+    kind: "Study timer",
     description:
-      "A study tool built for MLWGS freshmen. Focus timer with task tracking and study aids; planned to grow throughout my time at MLWGS.",
-    thumb: "02",
-    image: `${import.meta.env.BASE_URL}pomodoro.png`,
-    featured: false,
+      "A focus timer with task tracking and study aids, built for MLWGS freshmen. I plan to keep adding to it through high school.",
+    image: `${base}pomodoro.webp`,
+    width: 1600,
+    height: 768,
+    alt: "",
     link: "https://techbyarnav.github.io/Pomodoro/",
+    linkLabel: "Open the timer",
   },
   {
     title: "MLWGS Programming Club",
-    category: "Club Site, Web",
-    description:
-      "A website I built for the MLWGS Programming Club — resources, events, and info for student programmers.",
-    thumb: "03",
-    image: `${import.meta.env.BASE_URL}mlwgsprogclub.png`,
-    featured: false,
+    kind: "Club website",
+    description: "The website for my school's programming club, with resources, events and information for student programmers.",
+    image: `${base}mlwgsprogclub.webp`,
+    width: 1600,
+    height: 778,
+    alt: "",
     link: "https://techbyarnav.github.io/MLWGS-Programming-Club/index.html",
+    linkLabel: "Visit the site",
   },
 ];
 
-export default function Projects() {
-  const featured = projects.find((p) => p.featured)!;
-  const rest = projects.filter((p) => !p.featured);
-
+function Arrow() {
   return (
-    <section className="section" id="work" aria-labelledby="work-title">
+    <svg className="arrow" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
+      <path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function Shot({ src, alt, width, height }: { src: string; alt: string; width: number; height: number }) {
+  return (
+    <div className="shot">
+      <div className="shot-inner">
+        <img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" />
+      </div>
+    </div>
+  );
+}
+
+export default function Projects() {
+  return (
+    <section className="section work" id="work" aria-labelledby="work-title" tabIndex={-1}>
       <div className="container">
-        <div className="section-head">
-          <motion.h2
-            id="work-title"
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-          >
-            Selected projects
-          </motion.h2>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.4 }}
-            transition={{ duration: 0.8, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-            style={{ color: "var(--ink-muted)", maxWidth: "640px", marginTop: "1.25rem" }}
-          >
-            Real projects I&apos;m building — from a FinTech forecasting engine to
-            study tools for classmates. Kraton TFA is still a work in progress.
-          </motion.p>
-        </div>
+        <header className="section-head">
+          <h2 id="work-title" data-split>
+            Three things I&apos;ve built so far.
+          </h2>
+        </header>
 
-        <div className="projects-editorial">
-          <motion.div
-            className="project-card featured"
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            whileHover={{ y: -6 }}
-          >
-            <div className="project-thumb">
-              <img
-                src={featured.image}
-                alt={featured.title}
-                loading="lazy"
-                style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
-                onError={(e) => {
-                  const t = e.currentTarget;
-                  t.style.display = "none";
-                  const fb = t.nextElementSibling as HTMLElement | null;
-                  if (fb) fb.style.display = "flex";
-                }}
-              />
-              <span style={{ display: "none", fontFamily: "var(--font-display)", fontSize: "5rem", fontWeight: 600, color: "var(--ink-subtle)", alignItems: "center", justifyContent: "center", width: "100%", height: "100%" }}>
-                {featured.thumb}
-              </span>
-            </div>
-            <div className="project-body">
-              <div className="project-meta">{featured.category} · In progress</div>
-              <div className="project-cat">{featured.category}</div>
-              <h3 className="project-title" style={{ fontSize: "1.5rem" }}>{featured.title}</h3>
-              <p className="project-desc">{featured.description}</p>
-              <div className="project-links">
-                <span className="mono" style={{ color: "var(--ink-subtle)" }}>Work in progress</span>
-              </div>
-            </div>
-          </motion.div>
+        <article className="work-feature" data-card>
+          <Shot src={featured.image} alt={featured.alt} width={featured.width} height={featured.height} />
+          <div className="work-feature-body">
+            <h3 className="work-title">{featured.title}</h3>
+            <p className="work-kind">{featured.kind}</p>
+            <p className="work-desc">{featured.description}</p>
+            <ul className="tags" aria-label="Methods" data-stagger>
+              {featured.methods.map((s) => (
+                <li key={s}>{s}</li>
+              ))}
+            </ul>
+          </div>
+        </article>
 
-          {rest.map((project, i) => (
-            <motion.a
-              key={project.title}
-              href={project.link ?? "#"}
-              target={project.link ? "_blank" : undefined}
-              rel={project.link ? "noopener noreferrer" : undefined}
-              className="project-card"
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.7, delay: (i + 1) * 0.12, ease: [0.22, 1, 0.36, 1] }}
-              whileHover={{ y: -6 }}
-            >
-              <div className="project-thumb" style={{ aspectRatio: "16 / 9" }}>
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  loading="lazy"
-                  style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
-                  onError={(e) => {
-                    const t = e.currentTarget;
-                    t.style.display = "none";
-                    const fb = t.nextElementSibling as HTMLElement | null;
-                    if (fb) fb.style.display = "flex";
-                  }}
-                />
-                <span style={{ display: "none", fontFamily: "var(--font-display)", fontSize: "2.5rem", fontWeight: 600, color: "var(--ink-subtle)", alignItems: "center", justifyContent: "center", width: "100%", height: "100%" }}>
-                  {project.thumb}
-                </span>
-              </div>
-              <div className="project-body">
-                <div className="project-meta">{project.category} · Live</div>
-                <div className="project-cat">{project.category}</div>
-                <h3 className="project-title">{project.title}</h3>
-                <p className="project-desc">{project.description}</p>
-                <div className="project-links">
-                  <span>
-                    Visit site <ExternalLink style={{ display: "inline", width: 12, height: 12, verticalAlign: "middle" }} />
+        <div className="work-grid">
+          {others.map((p) => (
+            <article className="work-card" key={p.title} data-card>
+              <a className="work-card-link" href={p.link} target="_blank" rel="noopener noreferrer">
+                <Shot src={p.image} alt={p.alt} width={p.width} height={p.height} />
+                <div className="work-card-body">
+                  <h3 className="work-title">{p.title}</h3>
+                  <p className="work-kind">{p.kind}</p>
+                  <p className="work-desc">{p.description}</p>
+                  <span className="work-cta">
+                    {p.linkLabel}
+                    <Arrow />
+                    <span className="sr-only"> (opens in a new tab)</span>
                   </span>
                 </div>
-              </div>
-            </motion.a>
+              </a>
+            </article>
           ))}
         </div>
-
-        <motion.div
-          style={{ textAlign: "center", marginTop: "3rem" }}
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-        >
-          <a href="#contact" className="btn btn--ghost">
-            Start a project
-          </a>
-        </motion.div>
       </div>
     </section>
   );

@@ -1,98 +1,40 @@
-# Arnav Shukla — Personal Portfolio
+# Arnav Shukla, personal site
 
-A premium, dark-themed personal portfolio site built with React, Vite, TypeScript, and Framer Motion. Black/near-black canvas with a crimson accent and antique-gold details, editorial magazine-style layout.
+Live: https://techbyarnav.github.io/Personal-Site/
 
-Live preview: https://techbyarnav.github.io/ (deploy target)
+A one-page portfolio. The hero is a Monte Carlo simulation that runs in the browser on every visit: a simulated price history, then 200 possible futures with the 5th, 50th and 95th percentiles. It is labelled as a simulation, not market data. It shows the method Kraton TFA uses on real prices. "Run again" re-seeds it, and hovering reads values off the chart.
 
-## Features
+## Sections
 
-- **Hero** — oversized Bodoni Moda title with a character-level stagger entrance, an infinite marquee of focus keywords, magnetic CTA buttons, and an animated data-visualization canvas.
-- **About** — editorial byline, drop-less summary, square profile photo, fact rows with hover underline micro-interactions, and a tech-stack chip row.
-- **Work** — editorial project cards (featured + smaller) with real screenshots: Kraton TFA (FinTech/AI forecasting, in progress), Pomodoro (study tool), MLWGS Programming Club site.
-- **Pull quote** — "If programming is your power, what are you without it?"
-- **Tagline reveal** — large type with words activating one at a time on scroll.
-- **Process** — held off per owner request.
-- **Contact** — validated form (mailto fallback), contact info, availability.
-- **Dark / light theme toggle** (persisted), smooth-scroll progress bar, skip-to-content link.
-- **Premium touches** — antique-gold hairline rules, layered near-black surfaces (OKLCH tokens), Cormorant-italic pull quote, masthead nav, monospace bylines/colophon, full-bleed image breakout, cinematic 21:9 thumbnails.
-- **Accessibility / SEO** — semantic HTML, focus rings, `aria-required` form fields, OG + Twitter Card meta, branded favicon, `robots.txt`, `sitemap.xml`, 404 page.
+- **Hero**: name, one line about what I build, the Monte Carlo chart.
+- **Work**: Kraton TFA (in progress), Pomodoro, MLWGS Programming Club site.
+- **Motto**: a line that fills in word by word as you scroll.
+- **About**: short bio and facts.
+- **Contact**: email (with copy button) and GitHub.
 
-## Tech stack
+## Stack
 
-- React 19 + TypeScript 7
-- Vite 8
-- Framer Motion 14
-- Lucide React (icons)
-- CSS (custom, OKLCH tokens, no Tailwind runtime dependency)
-- Google Fonts: Bodoni Moda, Manrope, IBM Plex Mono
+- React 19, TypeScript, Vite
+- GSAP (ScrollTrigger, SplitText, `@gsap/react`) for all animation
+- Lenis for smooth scroll, synced to ScrollTrigger
+- Plain CSS with OKLCH tokens, dark and light themes
+- Fonts: Switzer (Fontshare), IBM Plex Mono (Google Fonts)
 
-## Getting started
+All motion respects `prefers-reduced-motion`.
+
+## Develop
 
 ```bash
-# install
 npm install
-
-# dev server (hot reload)
-npm run dev
-# -> http://localhost:8173
-
-# production build
-npm run build
-# -> dist/
-
-# preview the build
-npm run preview
-# -> http://localhost:4173
+npm run dev      # http://localhost:8173
+npm run build    # type-check and build to dist/
 ```
 
-## Project structure
+Pushing to `main` deploys to GitHub Pages (`.github/workflows/deploy.yml`). `vite.config.ts` sets `base: "/Personal-Site/"`.
 
-```
-.
-├── index.html              # entry, fonts, meta/OG tags
-├── public/                 # static assets (photo.jpg, favicon.svg, screenshots, robots.txt, sitemap.xml, 404.html)
-├── src/
-│   ├── App.tsx             # layout, progress bar, skip link
-│   ├── main.tsx
-│   ├── style.css           # design tokens + all styles
-│   └── components/
-│       ├── Navigation.tsx  # masthead nav + theme toggle
-│       ├── Hero.tsx        # title, marquee, magnetic CTAs, data-viz canvas, photo
-│       ├── About.tsx       # byline, summary, photo card, facts, stack chips
-│       ├── PullQuote.tsx   # editorial pull quote
-│       ├── TaglineReveal.tsx
-│       ├── Projects.tsx    # editorial project cards
-│       ├── Contact.tsx     # validated contact form
-│       └── Footer.tsx      # colophon
-├── .gitignore
-├── package.json
-├── tsconfig.json
-├── vite.config.ts
-└── postcss.config.js
-```
+## Files
 
-## Deployment (GitHub Pages)
-
-```bash
-npm run build
-# deploy the contents of dist/ to GitHub Pages
-```
-
-If deploying to a project page (e.g. `https://techbyarnav.github.io/personal-site/`), set `base` in `vite.config.ts`:
-
-```ts
-export default defineConfig({
-  base: "/personal-site/",
-  plugins: [react()],
-});
-```
-
-## Notes
-
-- The hero photo is loaded from `public/photo.jpg` (with an "AS" monogram fallback).
-- Project screenshots live in `public/` (`kraton-tfa.png`, `pomodoro.png`, `mlwgsprogclub.png`).
-- The contact form uses a `mailto:` fallback; wire a real backend (Formspree/Netlify Forms) by replacing the form's `action`.
-
-## License
-
-MIT — see LICENSE (add one if you want).
+- `src/components/MonteCarlo.tsx`: the simulation and chart (canvas)
+- `src/lib/gsap.ts`: plugin registration and motion media queries
+- `src/lib/smoothScroll.ts`: Lenis setup and anchor scrolling
+- `public/og.png`: 1200x630 share image, captured from the hero

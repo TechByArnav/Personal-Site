@@ -2,59 +2,38 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>404 — Page not found · Arnav Shukla</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Page not found | Arnav Shukla</title>
+    <link rel="icon" type="image/svg+xml" href="/Personal-Site/favicon.svg" />
+    <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@400,600&display=swap" />
     <style>
-      * { box-sizing: border-box; margin: 0; padding: 0; }
+      * { box-sizing: border-box; margin: 0; }
       body {
-        background: #0C0C0E;
-        color: #F5F2ED;
-        font-family: "Manrope", system-ui, sans-serif;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        min-height: 100vh;
-        min-height: 100dvh;
+        min-height: 100svh;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        background: #111215;
+        color: #f2f3f5;
+        font-family: "Switzer", system-ui, sans-serif;
         text-align: center;
-        padding: 2rem;
       }
-      .code {
-        font-family: "Bodoni Moda", Georgia, serif;
-        font-size: clamp(6rem, 20vw, 12rem);
-        font-weight: 600;
-        line-height: 1;
-        color: #e50914;
-        letter-spacing: -0.04em;
-      }
-      h1 { font-size: 1.5rem; font-weight: 600; margin-top: 1rem; }
-      p { color: #9E9EA8; margin-top: 0.75rem; max-width: 420px; line-height: 1.6; }
+      .code { font-size: clamp(5rem, 22vw, 11rem); font-weight: 600; letter-spacing: -0.06em; line-height: 1; }
+      p { margin-top: 12px; color: #b8bbc2; }
       a {
-        display: inline-block;
-        margin-top: 2rem;
-        padding: 0.85rem 1.75rem;
-        border: 1px solid #C9A84C;
-        color: #F5F2ED;
-        text-decoration: none;
-        font-size: 0.8rem;
-        font-weight: 600;
-        letter-spacing: 0.08em;
-        border-radius: 6px;
-        transition: background 0.15s ease, color 0.15s ease;
+        display: inline-flex; align-items: center; min-height: 48px; margin-top: 32px; padding: 0 22px;
+        border-radius: 4px; background: #c7234a; color: #fff; text-decoration: none; font-weight: 500;
       }
-      a:hover { background: #C9A84C; color: #0C0C0E; }
-      .mono { font-family: "IBM Plex Mono", monospace; font-size: 0.7rem; color: #6B6B76; margin-top: 2rem; letter-spacing: 0.05em; }
+      a:hover { background: #b01e41; }
+      a:focus-visible { outline: 2px solid #f07a8c; outline-offset: 3px; }
     </style>
   </head>
   <body>
-    <div>
+    <main>
       <div class="code">404</div>
-      <h1>Page not found</h1>
-      <p>The page you're looking for doesn't exist or has been moved. Let's get you back on track.</p>
-      <a href="/Personal-Site/">Go home</a>
-      <div class="mono">arnav shukla · portfolio · 2026</div>
-    </div>
+      <p>This page doesn't exist.</p>
+      <a href="/Personal-Site/">Back to home</a>
+    </main>
   </body>
 </html>

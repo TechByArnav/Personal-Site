@@ -1,20 +1,14 @@
 export default function Footer() {
   return (
     <footer className="footer">
-      <div className="container">
-        <div className="footer-inner">
-          <span className="footer-text">© {new Date().getFullYear()} Arnav Shukla</span>
-          <span className="footer-text colophon">
-            Built with React · Vite · TypeScript · Bodoni Moda · Manrope · IBM Plex Mono
-          </span>
-          <span className="footer-text">
-            <a href="mailto:arnav.shukla2607@gmail.com">arnav.shukla2607@gmail.com</a>
-            {" · "}
-            <a href="#privacy">Privacy</a>
-            {" · "}
-            <a href="#terms">Terms</a>
-          </span>
-        </div>
+      <div className="container footer-inner">
+        <span>© {new Date().getFullYear()} Arnav Shukla</span>
+        <span className="footer-links">
+          <a href="https://github.com/TechByArnav" target="_blank" rel="noopener noreferrer">
+            GitHub<span className="sr-only"> (opens in a new tab)</span>
+          </a>
+          <a href="#top">Back to top</a>
+        </span>
       </div>
     </footer>
   );

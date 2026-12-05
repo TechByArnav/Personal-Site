@@ -2,24 +2,64 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Arnav Shukla | Student developer at Maggie L. Walker Governor's School</title>
+    <meta name="description" content="Arnav Shukla is a 9th grader at Maggie L. Walker Governor's School in Richmond, Virginia. He builds AI and data projects, including Kraton TFA, a stock forecasting framework." />
+    <link rel="canonical" href="https://techbyarnav.github.io/Personal-Site/" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Arnav Shukla — 9th grade student at MLWGS focused on AI development, data analysis, and FinTech." />
-    <title>Arnav Shukla — Portfolio</title>
-    <meta property="og:title" content="Arnav Shukla — Portfolio" />
-    <meta property="og:description" content="9th grade student at MLWGS focused on AI development, data analysis, and FinTech." />
-    <meta property="og:type" content="website" />
-    <meta property="og:image" content="/Personal-Site/photo.jpg" />
+    <meta name="theme-color" content="#111215" />
+    <meta name="color-scheme" content="dark light" />
+
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content="Arnav Shukla" />
+    <meta property="og:title" content="Arnav Shukla" />
+    <meta property="og:description" content="9th grader at Maggie L. Walker Governor's School building AI tools and a stock forecaster." />
+    <meta property="og:url" content="https://techbyarnav.github.io/Personal-Site/" />
+    <meta property="og:image" content="https://techbyarnav.github.io/Personal-Site/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Arnav Shukla, with a Monte Carlo forecast fan chart" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Arnav Shukla — Portfolio" />
-    <meta name="twitter:description" content="9th grade student at MLWGS focused on AI development, data analysis, and FinTech." />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/bodonimoda/v18/aFT67PxzY382a_d44BQt8A.woff2" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400;1,6..96,600&family=Manrope:wght@300;400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <meta name="twitter:title" content="Arnav Shukla" />
+    <meta name="twitter:description" content="9th grader at Maggie L. Walker Governor's School building AI tools and a stock forecaster." />
+    <meta name="twitter:image" content="https://techbyarnav.github.io/Personal-Site/og.png" />
+
+    <script>
+      // Set the theme before first paint so light-theme visitors never see a dark flash.
+      try {
+        if (localStorage.getItem("theme") === "light") {
+          document.documentElement.classList.add("light");
+          document.querySelector('meta[name="theme-color"]').setAttribute("content", "#f7f8fa");
+        }
+      } catch (e) {}
+    </script>
+
+    <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+    <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
+    <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600&display=swap" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Arnav Shukla",
+        "url": "https://techbyarnav.github.io/Personal-Site/",
+        "jobTitle": "Student",
+        "affiliation": {
+          "@type": "HighSchool",
+          "name": "Maggie L. Walker Governor's School",
+          "address": { "@type": "PostalAddress", "addressLocality": "Richmond", "addressRegion": "VA", "addressCountry": "US" }
+        },
+        "knowsAbout": ["Python", "TypeScript", "Machine learning", "Data analysis", "FinTech"],
+        "sameAs": ["https://github.com/TechByArnav"]
+      }
+    </script>
   </head>
   <body>
     <div id="app"></div>
+    <noscript>
+      <p style="padding:24px;font-family:system-ui">Arnav Shukla, 9th grade at Maggie L. Walker Governor's School. Email arnav.shukla2607@gmail.com or see github.com/TechByArnav.</p>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
